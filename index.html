@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Usted ❤️</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .container {
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 3.5em;
+      color: #d63384;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.5em;
+      margin: 20px;
+    }
+    .button {
+      background: #ff4757;
+      color: white;
+      font-size: 1.8em;
+      padding: 20px 40px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: all 0.3s;
+    }
+    .button:hover {
+      transform: scale(1.1);
+      background: #ff3742;
+    }
+    .love-messages {
+      margin-top: 30px;
+      font-size: 2em;
+      min-height: 300px;
+      color: #d63384;
+    }
+    .message {
+      animation: pop 0.6s;
+      margin: 15px;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Para Usted ❤️</h1>
+    <p>La persona más hermosa del mundo</p>
+    
+    <button class="button" onclick="tirarAmor()">💖 PRESIONAME 💖</button>
+    
+    <div class="love-messages" id="mensajes"></div>
+  </div>
+
+  <script>
+    const mensajes = [
+      "TE AMO",
+      "TE AMO MUCHO",
+      "MI AMOR ETERNO",
+      "ERES MI TODO",
+      "TE AMO CON LOCURA",
+      "MI CORAZÓN ES TUYO",
+      "SIEMPRE CONTIGO",
+      "ERES MI PERSONA FAVORITA",
+      "TE AMO INFINITO",
+      "MI REINA ❤️",
+      "NO PUEDO VIVIR SIN TI",
+      "TE AMO MÁS CADA DÍA"
+    ];
+
+    function tirarAmor() {
+      const contenedor = document.getElementById("mensajes");
+      contenedor.innerHTML = ""; // Limpia anterior
+
+      for (let i = 0; i < 25; i++) {  // Cambia el 25 si quieres más o menos
+        setTimeout(() => {
+          const msg = document.createElement("div");
+          msg.className = "message";
+          msg.textContent = mensajes[Math.floor(Math.random() * mensajes.length)];
+          contenedor.appendChild(msg);
+        }, i * 80); // Efecto de lluvia
+      }
+    }
+  </script>
+</body>
+</html>
